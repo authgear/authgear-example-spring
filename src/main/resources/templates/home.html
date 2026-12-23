@@ -26,8 +26,9 @@
                     </div>
 
                     <div th:if="${#authorization.expression('isAuthenticated()')}">
+                        <!-- Not every user has an email; sub is always set. -->
                         <p>Welcome home, <span
-                                th:text="${#authentication.principal.attributes['name']}">Back</span>!</p>
+                                th:text="${#authentication.principal.email ?: #authentication.principal.subject}">Back</span>!</p>
                         <p>You have successfully authenticated against Authgear, and have been redirected back to the login page.</p>
                     </div>
                 </div>
