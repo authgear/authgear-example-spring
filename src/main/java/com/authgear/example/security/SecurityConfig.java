@@ -7,7 +7,6 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.logout.LogoutHandler;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 import java.io.IOException;
 
@@ -30,7 +29,7 @@ public class SecurityConfig {
             // enable OAuth2/OIDC
             .oauth2Login(withDefaults())
             // configure logout handler
-            .logout(logout -> logout.logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
+            .logout(logout -> logout
                 .logoutSuccessUrl("/")
                 .addLogoutHandler(oidcLogoutHandler()));
         return http.build();
